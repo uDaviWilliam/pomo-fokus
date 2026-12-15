@@ -4,8 +4,25 @@ const page = document.querySelector('.page')
 
 const modeImage = document.querySelector('.banner img')
 
+const bannerTitleText = document.querySelector('.banner__title--text')
+const bannerTitleHighlight = document.querySelector('.banner__title--highlight')
+
 let mode = 1
 
+const context = {
+    '1': {
+        title: 'Otimize sua produtividade',
+        highlight: 'mergulhe no que importa'
+    },
+    '2': {
+        title: 'Que tal uma respirada?',
+        highlight: 'Faça uma pausa curta.'
+    },
+    '3': {
+        title: 'Hora de voltar a superficie',
+        highlight: 'Faça uma pausa longa.'
+    }
+}
 tabs.forEach(tab => {
 
     tab.addEventListener('click', (event) => {
@@ -22,7 +39,21 @@ tabs.forEach(tab => {
         })
 
         const imageModeSrc = `/mode-${mode}.png`;
+        
+        // if (mode == 1) {
+        //     //fokus
+        // } else if (mode == 2){
+        //     //short break
+        // } else{ 
+        //     //longe
+        // }
 
+        const modeContext = context[mode];
+
+
+        bannerTitleText.textContent = modeContext.title;
+        bannerTitleHighlight.textContent = modeContext.highlight;
+        
         modeImage.setAttribute('src', imageModeSrc)
 
         event.currentTarget.disable = true
