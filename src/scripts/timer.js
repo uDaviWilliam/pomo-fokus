@@ -7,4 +7,13 @@ const timerForm = document.querySelector('.timer-card__form')
 
 const timerButtonIcon = document.querySelector('.timer-card__form .icon')
 
-console.log(timerButtonIcon, timerForm, timerDisplay)
+function formatTimer(seconds) {
+    const date = new Date(seconds * 1000);
+    return date.toLocaleTimeString('pt-BR', {
+        minute: '2-digit',
+        second: '2-digit',
+        timeZone: 'UTC'
+    })
+}
+
+timerDisplay.textContent = formatTimer(FOCUS_TIME)
