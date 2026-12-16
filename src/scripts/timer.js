@@ -1,6 +1,6 @@
-const FOCUS_TIME = 25;
-const SHORT_BREAK_TIME = 5;
-const LONG_BREAK_TIME = 15;
+const FOCUS_TIME = 25 * 60;
+const SHORT_BREAK_TIME = 5 * 60;
+const LONG_BREAK_TIME = 15 * 60;
 
 const context = {
   1: FOCUS_TIME,
@@ -13,27 +13,34 @@ const timerForm = document.querySelector(".timer-card__form");
 
 const timerButtonIcon = document.querySelector(".timer-card__form .icon");
 const timerButton = document.querySelector(".button");
+const completionSound = new Audio("/sounds/ta-da.mp3");
 
-let seconds = 0;
-let intervalID = null
+let currentMode = "1";
+let remainingSeconds = FOCUS_TIME;
+let intervalID = null;
 
 function startTimer() {
   timerButton.lastChild.textContent = "Pausar";
   timerButtonIcon.classList.replace("icon--play", "icon--pause");
-    intervalID = setInterval(() => {
-    seconds = seconds + 1;
-
-    console.log("Tempo decorrido", seconds);
-
+  intervalID = setInterval(() => {
+    remainingSeconds--;
+    timerDisplay.textContent = formatTimer(remainingSeconds);
+    if (remainingSeconds <= 0) {
+      completionSound.currentTime = 0;
+      completionSound.play().catch((error) => {
+        console.error("Não foi possível reproduzir o som de conclusão:", error);
+      });
+      pauseTimer();
+      resetTimer(currentMode);
+    }
   }, 1000);
-  console.log('intervalID', intervalID)
 }
 
 function pauseTimer() {
   timerButton.lastChild.textContent = "Começar";
   timerButtonIcon.classList.replace("icon--pause", "icon--play");
-  clearInterval(intervalID)
-  intervalID = null
+  clearInterval(intervalID);
+  intervalID = null;
 }
 
 timerForm.addEventListener("submit", (event) => {
@@ -55,8 +62,10 @@ function formatTimer(seconds) {
 }
 
 export function resetTimer(mode) {
-  const seconds = context[mode];
-  timerDisplay.textContent = formatTimer(seconds);
+  currentMode = mode;
+  if (intervalID) {
+    pauseTimer();
+  }
+  remainingSeconds = context[mode];
+  timerDisplay.textContent = formatTimer(remainingSeconds);
 }
-
-timerDisplay.textContent = formatTimer(FOCUS_TIME);
