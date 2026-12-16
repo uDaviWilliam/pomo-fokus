@@ -12,33 +12,41 @@ const timerDisplay = document.querySelector(".timer-card__time");
 const timerForm = document.querySelector(".timer-card__form");
 
 const timerButtonIcon = document.querySelector(".timer-card__form .icon");
-const timerButton= document.querySelector(".button");
+const timerButton = document.querySelector(".button");
 
+let seconds = 0;
+let intervalID = null
 
+function startTimer() {
+  timerButton.lastChild.textContent = "Pausar";
+  timerButtonIcon.classList.replace("icon--play", "icon--pause");
+    intervalID = setInterval(() => {
+    seconds = seconds + 1;
 
+    console.log("Tempo decorrido", seconds);
 
+  }, 1000);
+  console.log('intervalID', intervalID)
+}
 
+function pauseTimer() {
+  timerButton.lastChild.textContent = "Começar";
+  timerButtonIcon.classList.replace("icon--pause", "icon--play");
+  clearInterval(intervalID)
+  intervalID = null
+}
 
-timerForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-
-    const isRunning = timerButtonIcon.classList.contains('icon--pause')
-    console.log('timer está executando?', isRunning)
-
-    if (isRunning){
-      timerButtonIcon.classList.remove('icon--pause')
-      timerButtonIcon.classList.add('icon--play')
-      timerButton.lastChild.textContent = "Começar"
-    } else {
-      timerButtonIcon.classList.add('icon--pause')
-      timerButtonIcon.classList.remove('icon--play')
-      timerButton.lastChild.textContent = "Pausar"
-
-    }
-})
+timerForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (intervalID) {
+    pauseTimer();
+  } else {
+    startTimer();
+  }
+});
 
 function formatTimer(seconds) {
-  const date = new Date(seconds *  1000);
+  const date = new Date(seconds * 1000);
   return date.toLocaleTimeString("pt-BR", {
     minute: "2-digit",
     second: "2-digit",
